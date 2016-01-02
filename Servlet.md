@@ -95,3 +95,50 @@ Returns the value of a request parameter as a String, or null if the parameter d
 	}
 ```
  
+## 4.Servlet :: Cookie
+An HTTP cookie (also called web cookie, Internet cookie, browser cookie or simply cookie), is a small piece of data sent from a website and stored in the user's web browser while the user is browsing it. Every time the user loads the website, the browser sends the cookie back to the server to notify the user's previous activity.
+[HTTP cookie Wikipedia](https://en.wikipedia.org/wiki/HTTP_cookie)
+
+1. Cookie 是Server 向 client端 写的 内容:一般保存在 browser 的文件夹下
+2. 只能是文本内容：(不能是.exe等。。。)
+3. client端可以阻止server写入。(可以在browser里设置i.e. IE设置 工具->Internet选项->隐私->阻止手游cookies)  
+4. server端 只能拿自己webapp写入的东西；
+5. Cookie：   
+   Session cookie ：属于窗口或子窗口(放在内存中)   
+   Persistent cookie：属于文本(有生命周期)
+   
+``` java
+public class SetCookies extends HttpServlet {
+
+	/* (non-Javadoc)
+	 * @see javax.servlet.http.HttpServlet#doGet(javax.servlet.http.HttpServletRequest, javax.servlet.http.HttpServletResponse)
+	 */
+	@Override
+	protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+		resp.setContentType("text/html");
+		PrintWriter pw = resp.getWriter();
+		String str = "<html> <head> <title> set cookies</title>	</head>	<body>" +
+		"<a href=" + "ShowCookies"+ "> click here : you will </a>	</body> </html>";
+		pw.println(str);
+		for(int i=0;i<3;i++) {
+			Cookie cookie = new Cookie("session-cookie-" + i,"cookie-value :"+ i);
+			resp.addCookie(cookie);
+			
+			cookie = new Cookie("persistent-cookie-"+ i,"cookie-value :"+ i);
+			cookie.setMaxAge(3600);
+			resp.addCookie(cookie);
+		}
+		pw.close();
+	}
+
+	public SetCookies() {
+		super();
+		// TODO Auto-generated constructor stub
+	}
+
+}
+```   
+
+## 5.Servlet :: session   
+
+[jobs4times.com/Session-Management](http://java.scwcd.jobs4times.com/Session-Management.html)
