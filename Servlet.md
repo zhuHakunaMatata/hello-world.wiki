@@ -153,3 +153,18 @@ Session 是服务器端开辟的内存区块，一个Session和一个客户端�
 如果浏览器不支持Cookie，必须自己编程使用URL重写的方式实现Session：在Jsp/Servlet中，把一些额外数据追加到标识Session的每个URL末尾，服务器在该标识符与其存储的有关Session建立关联。如http://localhost:8080/test/SessionInfoServlet;jsessionid=64C21484DE28625AF527935A9CD5BF9B   
 response.encodeURL(); 转码；URL后面加上SessionId   
 Session没有路径访问问题
+   
+## 6.Servlet :: application   
+  Defines a set of methods that a servlet uses to communicate with its servlet container, for example, to get the MIME type of a file, dispatch requests, or write to a log file.
+
+There is one context per "web application" per Java Virtual Machine. (A "web application" is a collection of servlets and content installed under a specific subset of the server's URL namespace such as /catalog and possibly installed via a .war file.)
+
+In the case of a web application marked "distributed" in its deployment descriptor, there will be one context instance for each virtual machine. In this situation, the context cannot be used as a location to share global information (because the information won't be truly global). Use an external resource like a database instead.
+
+The ServletContext object is contained within the ServletConfig object, which the Web server provides the servlet when the servlet is initialized.
+
+在JAVA EE API表现为 接口 ：ServletContext   
+通过HttpServlet的getServletContex()方法可以拿到；   
+通过ServletContext的get/setAttribute方法取得/设置相关属性    
+ie。分别使用IE 和　FireFox 可以访问相同的区域，即accessCount增加；   
+
