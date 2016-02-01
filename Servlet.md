@@ -106,6 +106,7 @@ An HTTP cookie (also called web cookie, Internet cookie, browser cookie or simpl
 5. Cookie：   
    Session cookie ：属于窗口或子窗口(放在内存中)   
    Persistent cookie：属于文本(有生命周期)
+6. 一个servlet/jsp设置的cookie能够被同一个“路径”下的servlet/jsp读到，这里的“路径”是指URL，而不是服务器端真实的文件目录路径；
    
 ``` java
 public class SetCookies extends HttpServlet {
