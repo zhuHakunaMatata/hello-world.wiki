@@ -151,4 +151,5 @@ Session 是服务器端开辟的内存区块，一个Session和一个客户端�
 如果浏览器支持Cookie，创建Session的时候会把SessionId保存在Cookie里   
 
 如果浏览器不支持Cookie，必须自己编程使用URL重写的方式实现Session：在Jsp/Servlet中，把一些额外数据追加到标识Session的每个URL末尾，服务器在该标识符与其存储的有关Session建立关联。如http://localhost:8080/test/SessionInfoServlet;jsessionid=64C21484DE28625AF527935A9CD5BF9B   
-response.encodeURL(); 转码；URL后面加上SessionId
+response.encodeURL(); 转码；URL后面加上SessionId   
+Session没有路径访问问题
