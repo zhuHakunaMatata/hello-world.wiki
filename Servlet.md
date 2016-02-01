@@ -166,5 +166,6 @@ The ServletContext object is contained within the ServletConfig object, which th
 在JAVA EE API表现为 接口 ：ServletContext   
 通过HttpServlet的getServletContex()方法可以拿到；   
 通过ServletContext的get/setAttribute方法取得/设置相关属性    
-ie。分别使用IE 和　FireFox 可以访问相同的区域，即accessCount增加；   
-
+ie。TestServletContext.java分别使用IE 和FireFox(不同客户端)可以访问相同的区域，即accessCount增加；   
+   ShowSession.java只有使用同一个客户端(IE or FireFox )，accessCount增加；
+对比 ：ShowSession.java 和 TestServletContext.java
