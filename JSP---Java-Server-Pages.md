@@ -57,4 +57,13 @@ JSP comment 1: client can't see it, bcs JSP Engine ignore this when convert  JSp
 	</body>
 
 </html>
-```
+```   
+## JSP Scriptlet   
+语法 ：<%  java code  %>   
+   
+## JSP 表达式   
+语法： <%= .... %>   
+说明：=后面必须是字符串变量或者可以转为字符串的表达式，   
+不需要以;结束，
+只有一行。   
+ 
