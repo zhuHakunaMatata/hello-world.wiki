@@ -9,6 +9,21 @@ JSP程序由JSP Engine先把它转为Servlet代码(.java)，再接着将它编�
 ***
    
 # JSP 语法   
+## JSP Comment
+```html
+<!--
+html comment: client can see this
+-->
+<%--
+JSP comment 1: client can't see it, bcs JSP Engine ignore this when convert  JSp to JAVA Servlet
+--%>
+<%
+// JSP comment 2
+/* 
+ JSP comment 3
+*/
+%>
+```
 ##  JSP Declaration   
 基本语法 ： <%! %>
 说明： 在此声明的变量 ，方法对应于成员变量和方法；都会被保留成唯一的一份直到JSP程序停止执行；   
