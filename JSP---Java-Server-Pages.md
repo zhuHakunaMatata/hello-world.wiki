@@ -71,7 +71,9 @@ JSP comment 1: client can't see it, bcs JSP Engine ignore this when convert  JSp
 在编译期间执行的命令   
 格式：   <%@Directive 属性=“属性值”%>   
 常见的Directive : page , include , taglib   
-### page   
+### page     
+指明与JSP Container的沟通方式   
+ 
 ```html
 	<%@page language="scirpt language"|
 		extends="classname"|
@@ -85,4 +87,30 @@ JSP comment 1: client can't see it, bcs JSP Engine ignore this when convert  JSp
 		isErrorPage="true|false"|
 		contentType="contentTypeInfo"|
 	%>
+```
+### include   
+将指定的JSP程序或者HTML文件包含进来   
+格式 ：<%@include file="fileURL" %>   
+JSP Engine 会在JSP程序的转换时期(转为.java)先把file属性设定的文件包含进来(在该位置展开)，然后开始执行转换及编译工作   
+   
+限制：不能向fileURL中传递参数   
+```html
+<%@page contentType="text/html;charset=gb2312" %>
+<html>
+	<head>
+		<title> TestBar.jsp</title>	
+	</head>	
+	<body>
+		<table>
+			<tr> <td><%@ include file="TitleBar.jsp"%></td></tr>	
+			<tr><td><% out.println("user"); %></td></tr>
+		</table>
+	</body>
+</html>
+```  
+```html
+<%-- TitleBar.jsp --%>
+<table>
+	<tr><td> <% out.println(request.getParameter("user")); %></td></tr>	
+</table>
 ```
