@@ -11,7 +11,7 @@ JSP程序由JSP Engine先把它转为Servlet代码(.java)，再接着将它编�
 # JSP 语法   
 ##  JSP Declaration   
 基本语法 ： <%! %>
-说明： 在此声明的变量 ，方法对应于成员变量和方法；都会被保留成唯一的一份知道JSP程序停止执行；   
+说明： 在此声明的变量 ，方法对应于成员变量和方法；都会被保留成唯一的一份直到JSP程序停止执行；   
 ```html
 <html>
 	<head>
@@ -19,22 +19,24 @@ JSP程序由JSP Engine先把它转为Servlet代码(.java)，再接着将它编�
 	</head>	
 	<body>
 		<%! 
-				int accessCount_memberVal = 0;
-				void m() {}
+		    //为_JSP_Servlet_的成员变量和成员方法
+                    int accessCount_memberVal = 0;
+	            void m() {}
 		%>	
 		
 		<%
-				int accessCount_localVal = 0;
-				//void m() {}
+		    //为_JSP_Servlet_中 do_get(...)方法的局部变量
+                    int accessCount_localVal = 0;
+		    //void m() {}
 		%>
 		
 		<br>accessCount_memberVal :
 		<%= 
-				accessCount_memberVal++
+		    accessCount_memberVal++
 		%>
-		<br>accessCount_localVal :
+		   <br>accessCount_localVal :
 		<%=
-				accessCount_localVal++
+		   accessCount_localVal++
 		%>
 		
 	</body>
