@@ -93,7 +93,7 @@ JSP comment 1: client can't see it, bcs JSP Engine ignore this when convert  JSp
 格式 ：<%@include file="fileURL" %>   
 JSP Engine 会在JSP程序的转换时期(转为.java)先把file属性设定的文件包含进来(在该位置展开)，然后开始执行转换及编译工作   
    
-限制：不能向fileURL中传递参数   
+限制：不能向fileURL中传递参数   file="TestBar.jsp?user=you"
 ```html
 <%@page contentType="text/html;charset=gb2312" %>
 <html>
