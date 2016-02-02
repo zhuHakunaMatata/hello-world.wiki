@@ -67,3 +67,22 @@ JSP comment 1: client can't see it, bcs JSP Engine ignore this when convert  JSp
 不需要以;结束，
 只有一行。   
  
+## JSP Directive 编译指令   
+在编译期间执行的命令   
+格式：   <%@Directive 属性=“属性值”%>   
+常见的Directive : page , include , taglib   
+### page   
+```html
+	<%@page language="scirpt language"|
+		extends="classname"|
+		import="import list"|
+		buffer="none|kb size"|
+		session="true|false"|是否使用session，默认true
+		autoFlush="true|false"|缓冲buffer是否自动清除，默认true
+		isThreadSafe="true|false"|
+		info="infoText"|
+		errorPage="true|false"|
+		isErrorPage="true|false"|
+		contentType="contentTypeInfo"|
+	%>
+```
