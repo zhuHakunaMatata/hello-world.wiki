@@ -115,4 +115,63 @@ JSP Engine 会在JSP程序的转换时期(转为.java)先把file属性设定的�
 </table>
 ```   
    
-## JSP Action JSP运行期间的指令 
+## JSP Action JSP运行期间的指令    
+### <jsp:include   
+运行期间，用于动态包含JSP程序或HTML文件等   
+除非这个指令会被执行到，否则他不会被Tomcat等JSP Engine编译
+```html
+		<jsp:include page="divide.jsp" flush="true">
+			<jsp:param name="operand1" value="<%= value1 %>"/>
+			<jsp:param name="operand2" value="<%= value2 %>"/>
+		</jsp:include>		
+```
+```html
+<%@page import="java.util.*" %>
+<h1> compute jsp
+<%
+	String value1= request.getParameter("operand1");
+	String value2 = request.getParameter("operand2");
+	
+%>
+<br>
+<%= value1 %>
+<br>
+<%= value2 %>
+<br>
+<% 
+	if(request.getParameter("compute").equals("divide")) {
+%>
+		<jsp:include page="divide.jsp" flush="true">
+			<jsp:param name="operand1" value="<%= value1 %>"/>
+			<jsp:param name="operand2" value="<%= value2 %>"/>
+		</jsp:include>		
+<%
+	}else {
+%>
+<%@include file="multiply.jsp" %>
+<%
+}
+%>
+```   
+### jsp:forward       
+```html
+	<jsp:forward page="forforward.jsp" />
+```     
+```html
+<!--   forward1.jsp -->
+			<jsp:forward page="forforward1.jsp" >
+				<jsp:param name="name" value="Hello" />
+				<jsp:param name="oldName" value='<%= request.getParameter("name")%>' />
+				<jsp:param name="role" value="manager" />
+			</jsp:forward>
+``` 
+jsp:forward主要用于页面跳转：   
+  客户端请求 --服务器拿到X(request，response)--> forward1.jsp  --同一个X(request，response)--> forforward1.jsp --同一个X(request，response)-->返回客户端
+对比response.sendRedirect("forforward1.jsp")也可用于页面跳转：   
+客户端请求 --服务器拿到X(request，response)--> forward1.jsp(response.sendRedirect("forforward1.jsp")) --response--> 客户端   
+客户端重新请求 --服务器拿到Y(request，response)--> forforward1.jsp   --(request，response)-->  返回客户端
+```html
+<%
+		response.sendRedirect("forforward1.jsp");
+%>
+```   
