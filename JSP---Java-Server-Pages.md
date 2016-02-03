@@ -113,4 +113,6 @@ JSP Engine 会在JSP程序的转换时期(转为.java)先把file属性设定的�
 <table>
 	<tr><td> <% out.println(request.getParameter("user")); %></td></tr>	
 </table>
-```
+```   
+   
+## JSP Action JSP运行期间的指令 
