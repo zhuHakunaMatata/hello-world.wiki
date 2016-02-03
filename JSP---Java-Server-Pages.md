@@ -174,4 +174,24 @@ jsp:forward主要用于页面跳转：
 <%
 		response.sendRedirect("forforward1.jsp");
 %>
+```      
+### jsp:useBean 在JSP中使用已定义好的Bean   
+jsp 使用的Bean ：不能使用裸体类，必须打包；该类必须有一个无参数构造器；类的成员属性必须private，且首字母小写；属性对应setter/getter;   
+```html
+<jsp:useBean id="beanName" class="package.BeanClass" scope="page|request|session|application" type="typeName"/>   
+
+<jsp:useBean ...>
+    <jsp:setProperty ...>
+    <jsp:getProperty ...>
+</jsp:useBean>
 ```   
+   
+#####jsp:useBean Scope 作用范围
+page : 使用JavaBean的页面   
+
+request：  使用JavaBean的请求   
+
+session ： 整个session阶段   
+application ： 整个application应用程序   
+
+### jsp:setProperty/getProperty
